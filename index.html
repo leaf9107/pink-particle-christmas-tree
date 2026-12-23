@@ -183,6 +183,7 @@
       vx: 0, vy: 0,
       tx: x, ty: y,
       color: color,
+      rank: Math.random(),                 // 聚拢阶段按优先级逐步加入绘制，物理仍全量更新
       spr: sprite(color),                  // 预缓存精灵，避免每帧数万次字符串查表
       size: opt.size || rnd(0.9, 1.9),
       phase: Math.random() * TAU,
@@ -208,7 +209,7 @@
     if (opt.bauble) p.bauble = true;
     if (opt.bgLayer) p.bgLayer = true;
     particles.push(p);
-    if (opt.solid) solidParticles.push(p);
+    if (opt.solid) { p.solid = true; solidParticles.push(p); }
   }
 
   // ---------- 图形采样：圣诞树 ----------
@@ -809,6 +810,9 @@
       }
       ox *= damp; oy *= damp;
       p.px = ox; p.py = oy;
+
+      // 聚拢阶段按优先级渐增绘制粒子（0.28→1.0），减轻盘旋期负担；物理仍全量更新，狐狸不受影响
+      if (g < 0.999 && !p.solid && p.rank > 0.28 + 0.72 * g) continue;
 
       // 灯球用不透明层绘制，不被树身或飘带覆盖；其余保持 lighter
       const wantOp = p.bauble ? "source-over" : "lighter";
