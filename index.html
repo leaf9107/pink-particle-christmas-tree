@@ -254,16 +254,16 @@
     return true;
   }
   let guard = 0;
-  const treeTarget = N(7000);
+  const treeTarget = N(5000);
   while (particles.length < treeTarget && guard++ < 140000) {
     addTreeParticle(rnd(164, 658));
   }
   // 中下层单独加密，密度向上层看齐，保持树形
-  for (let i = 0; i < N(600); i++) addTreeParticle(rnd(296, 452));  // 第二层：多一点点
-  for (let i = 0; i < N(1500); i++) addTreeParticle(rnd(440, 566)); // 第三层
-  for (let i = 0; i < N(2150); i++) addTreeParticle(rnd(552, 658)); // 第四层（最底层）：略减
+  for (let i = 0; i < N(430); i++) addTreeParticle(rnd(296, 452));  // 第二层：多一点点
+  for (let i = 0; i < N(1080); i++) addTreeParticle(rnd(440, 566)); // 第三层
+  for (let i = 0; i < N(1550); i++) addTreeParticle(rnd(552, 658)); // 第四层（最底层）：略减
   // 树身毛绒层：少量更细小的粒子贴在树冠轮廓附近，制造一点点蓬松的绒毛感
-  for (let i = 0; i < N(1100); i++) {
+  for (let i = 0; i < N(800); i++) {
     const y = rnd(164, 658);
     const hw = halfWidth(y);
     if (hw <= 2) continue;
