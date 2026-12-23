@@ -748,7 +748,7 @@
     fx.setTransform(DPR * SS, 0, 0, DPR * SS, DPR * SOX, DPR * SOY);
     fx.globalCompositeOperation = "lighter";
     fx.globalAlpha = 1;
-    fx.drawImage(bgLayer, 0, 0);   // 静态氛围层一次叠加，等价于逐粒子 lighter 累积
+    if (g >= 0.999) fx.drawImage(bgLayer, 0, 0);   // 定格后一次叠加；聚拢阶段由逐粒子完整参与动画
     let curOp = "lighter";
 
     const sinR = Math.sin(rotY), cosR = Math.cos(rotY);
@@ -756,7 +756,7 @@
     // 竖屏光点放大 1.28 倍：0.62×1.28²≈1.0，总发光量与桌面相当，灯球/星星/猫更明显
     const GS = portrait ? 1.28 : (isMobile ? 1.3 : 1);
     for (const p of particles) {
-      if (p.bgLayer) continue;   // 已并入静态氛围层，无需逐帧绘制
+      if (p.bgLayer && g >= 0.999) continue;   // 定格后由静态氛围层绘制；聚拢时逐粒子参与
       // 旋转投影：把圆柱坐标投到屏幕，深度决定前后与明暗
       let tx = p.tx, ty = p.ty, depth = 0;
       if (p.spin) {
