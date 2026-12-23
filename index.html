@@ -254,16 +254,16 @@
     return true;
   }
   let guard = 0;
-  const treeTarget = N(5000);
+  const treeTarget = N(4100);
   while (particles.length < treeTarget && guard++ < 140000) {
     addTreeParticle(rnd(164, 658));
   }
   // 中下层单独加密，密度向上层看齐，保持树形
-  for (let i = 0; i < N(430); i++) addTreeParticle(rnd(296, 452));  // 第二层：多一点点
-  for (let i = 0; i < N(1080); i++) addTreeParticle(rnd(440, 566)); // 第三层
-  for (let i = 0; i < N(1550); i++) addTreeParticle(rnd(552, 658)); // 第四层（最底层）：略减
+  for (let i = 0; i < N(350); i++) addTreeParticle(rnd(296, 452));  // 第二层：多一点点
+  for (let i = 0; i < N(890); i++) addTreeParticle(rnd(440, 566)); // 第三层
+  for (let i = 0; i < N(1270); i++) addTreeParticle(rnd(552, 658)); // 第四层（最底层）：略减
   // 树身毛绒层：少量更细小的粒子贴在树冠轮廓附近，制造一点点蓬松的绒毛感
-  for (let i = 0; i < N(800); i++) {
+  for (let i = 0; i < N(660); i++) {
     const y = rnd(164, 658);
     const hw = halfWidth(y);
     if (hw <= 2) continue;
@@ -585,7 +585,7 @@
 
   function resize() {
     // 移动端像素比封顶 1.25（桌面保持 2），大幅减少填充像素
-    DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+    DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
     W = window.innerWidth; H = window.innerHeight;
     bgCanvas.width = fxCanvas.width = Math.round(W * DPR);
     bgCanvas.height = fxCanvas.height = Math.round(H * DPR);
@@ -812,7 +812,7 @@
       p.px = ox; p.py = oy;
 
       // 聚拢阶段按优先级渐增绘制粒子（0.28→1.0），减轻盘旋期负担；物理仍全量更新，狐狸不受影响
-      if (g < 0.999 && !p.solid && p.rank > 0.28 + 0.72 * g) continue;
+      if (g < 0.999 && !p.solid && p.rank > (isMobile ? 0.22 + 0.78 * g : 0.28 + 0.72 * g)) continue;
 
       // 灯球用不透明层绘制，不被树身或飘带覆盖；其余保持 lighter
       const wantOp = p.bauble ? "source-over" : "lighter";
