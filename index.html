@@ -136,6 +136,12 @@
     }
     return e < 4 ? smooth(0, 4, e) : 1;
   }
+  // 聚拢漩涡只绕一整圈（2π）：从动画开始到成树恰好一圈，不再按绝对时间持续打转
+  function swirlPhase(t) {
+    const e = t - animStart;
+    const dur = replaying ? 6.6 : 4;
+    return Math.min(1, Math.max(0, e / dur)) * TAU;
+  }
 
   const PAL = {
     green: ["#ff6fae", "#ff5ca0", "#ff85bd", "#ff9acb", "#f7559c", "#ff79b6"],  // 树主体：饱和亮粉（低绿通道，抵消叠加发白，粉更明显）
@@ -775,7 +781,7 @@
       let ax = gx, ay = gy;
       if (g < 0.999) {
         // 仅散开/聚拢过程中需要漩涡坐标；定格后 ax=gx/ay=gy，跳过可省 4 次三角函数/粒子
-        const sa = p.swirlA + t * 0.22 * p.dir;
+        const sa = p.swirlA + swirlPhase(t);   // 所有粒子同向绕一圈，一圈结束正好成树
         const sr = p.swirlR + SIN[TIDX(t * 0.8 + p.phase)] * 18;
         const si = TIDX(sa);
         const sx = 600 + COS[si] * sr * 1.16;
