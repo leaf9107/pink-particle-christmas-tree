@@ -479,27 +479,30 @@
     addP(438 + Math.cos(a) * 46 * r, 712 + Math.sin(a) * 27 * r,
       pick(CAT), { size: rnd(0.5, 1.0), orb: rnd(0.5, 2), solid: true });
   }
-  // 头：圆形轮廓；狐狸的脸颊略收，提亮加密让头部突出
+  // 头：狐狸楔形脸——额头宽、下颌向右前方收尖，不是猫的圆脸
   const HEAD = ["#ff5247", "#ff6f63", "#ff8a7d", "#ff3b30", "#ffa397"];
   for (let i = 0; i < N(440); i++) {
     const a = Math.random() * TAU;
-    const r = Math.random() < 0.82 ? rnd(0.72, 1) : rnd(0, 0.5);
-    addP(479 + Math.cos(a) * 20 * r, 701 + Math.sin(a) * 19 * r,
+    const r = Math.random() < 0.7 ? rnd(0.72, 1) : rnd(0, 0.65);
+    const uy = Math.sin(a);
+    const w = 19 * (uy < 0 ? 1 : 1 - 0.38 * uy);   // 下半脸收窄成楔形
+    const hx = uy > 0 ? uy * 6 : 0;                // 下颌朝尖嘴方向前移
+    addP(479 + Math.cos(a) * w * r + hx, 701 + Math.sin(a) * 18 * r,
       pick(HEAD), { size: rnd(0.65, 1.2), orb: rnd(0.4, 1.6), solid: true });
   }
-  // 尖嘴：从脸部向右前方伸出的三角楔形，末端近白，是狐狸区别于猫的关键
+  // 尖嘴：从楔形脸向右前方伸出的细长尖吻，末端近白，是狐狸区别于猫的关键
   const SNOUT = ["#ff8a7d", "#ffa397", "#fff2f0", "#ff6f63"];
-  [[496, 697, 518, 703, 496, 709]].forEach(tri => {
+  [[492, 695, 526, 703, 492, 711]].forEach(tri => {
     const edges = [[tri[0], tri[1], tri[2], tri[3]], [tri[2], tri[3], tri[4], tri[5]], [tri[4], tri[5], tri[0], tri[1]]];
-    for (let i = 0; i < N(180); i++) {
+    for (let i = 0; i < N(200); i++) {
       const e = edges[i % 3], t = Math.random();
       addP(e[0] + (e[2] - e[0]) * t + rnd(-0.6, 0.6), e[1] + (e[3] - e[1]) * t + rnd(-0.6, 0.6),
         pick(SNOUT), { size: rnd(0.5, 1.0), orb: rnd(0.3, 1.2), solid: true });
     }
   });
-  // 两只高耸的尖耳朵：底边贴头顶，顶点向上收尖（比猫耳更高更尖）
+  // 两只外张的尖长狐耳：底边贴额头、耳尖向两侧外倾（区别于猫的直立耳）
   const EAR = ["#ff3b30", "#ff5247", "#ff8a7d", "#e8241f"];
-  [[460, 690, 456, 664, 474, 684], [486, 684, 496, 662, 498, 690]].forEach(tri => {
+  [[458, 690, 448, 660, 474, 683], [486, 683, 503, 658, 498, 690]].forEach(tri => {
     const edges = [[tri[0], tri[1], tri[2], tri[3]], [tri[2], tri[3], tri[4], tri[5]], [tri[4], tri[5], tri[0], tri[1]]];
     for (let i = 0; i < N(170); i++) {
       const e = edges[i % 3], t = Math.random();
@@ -507,19 +510,6 @@
         pick(EAR), { size: rnd(0.6, 1.1), orb: rnd(0.4, 1.4), solid: true });
     }
   });
-  // 胡须：脸颊两侧各三根细线，向外轻微发散
-  const whiskers = [
-    [460, 700, 435, 693], [459, 705, 433, 705], [460, 710, 437, 717],
-    [498, 700, 521, 694], [499, 705, 523, 705], [498, 710, 519, 717]
-  ];
-  for (const w of whiskers) {
-    for (let i = 0; i < N(40); i++) {
-      const t = Math.random();
-      addP(w[0] + (w[2] - w[0]) * t + rnd(-0.5, 0.5), w[1] + (w[3] - w[1]) * t + rnd(-0.5, 0.5),
-        Math.random() < 0.7 ? "#fff2f0" : "#ffb3aa",
-        { size: rnd(0.45, 0.85), orb: rnd(0.3, 1.0), solid: true });
-    }
-  }
   // 蓬松大尾巴：在身体外围半蜷一圈，带径向厚度、末端近白，比猫尾更饱满
   for (let i = 0; i < N(520); i++) {
     const t = Math.random();
