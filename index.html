@@ -479,30 +479,29 @@
     addP(438 + Math.cos(a) * 46 * r, 712 + Math.sin(a) * 27 * r,
       pick(CAT), { size: rnd(0.5, 1.0), orb: rnd(0.5, 2), solid: true });
   }
-  // 头：狐狸楔形脸——额头宽、下颌向右前方收尖，不是猫的圆脸
+  // 头：恢复原来的圆脸轮廓，只把下巴轻轻收尖一点点
   const HEAD = ["#ff5247", "#ff6f63", "#ff8a7d", "#ff3b30", "#ffa397"];
   for (let i = 0; i < N(440); i++) {
     const a = Math.random() * TAU;
-    const r = Math.random() < 0.7 ? rnd(0.72, 1) : rnd(0, 0.65);
+    const r = Math.random() < 0.82 ? rnd(0.72, 1) : rnd(0, 0.5);
     const uy = Math.sin(a);
-    const w = 19 * (uy < 0 ? 1 : 1 - 0.38 * uy);   // 下半脸收窄成楔形
-    const hx = uy > 0 ? uy * 6 : 0;                // 下颌朝尖嘴方向前移
-    addP(479 + Math.cos(a) * w * r + hx, 701 + Math.sin(a) * 18 * r,
+    const w = 20 * (uy < 0 ? 1 : 1 - 0.12 * uy);   // 下巴仅微微收尖
+    addP(479 + Math.cos(a) * w * r, 701 + Math.sin(a) * 19 * r,
       pick(HEAD), { size: rnd(0.65, 1.2), orb: rnd(0.4, 1.6), solid: true });
   }
-  // 尖嘴：从楔形脸向右前方伸出的细长尖吻，末端近白，是狐狸区别于猫的关键
+  // 尖嘴：恢复原来的短楔形尖嘴，末端近白
   const SNOUT = ["#ff8a7d", "#ffa397", "#fff2f0", "#ff6f63"];
-  [[492, 695, 526, 703, 492, 711]].forEach(tri => {
+  [[496, 697, 518, 703, 496, 709]].forEach(tri => {
     const edges = [[tri[0], tri[1], tri[2], tri[3]], [tri[2], tri[3], tri[4], tri[5]], [tri[4], tri[5], tri[0], tri[1]]];
-    for (let i = 0; i < N(200); i++) {
+    for (let i = 0; i < N(180); i++) {
       const e = edges[i % 3], t = Math.random();
       addP(e[0] + (e[2] - e[0]) * t + rnd(-0.6, 0.6), e[1] + (e[3] - e[1]) * t + rnd(-0.6, 0.6),
         pick(SNOUT), { size: rnd(0.5, 1.0), orb: rnd(0.3, 1.2), solid: true });
     }
   });
-  // 两只外张的尖长狐耳：底边贴额头、耳尖向两侧外倾（区别于猫的直立耳）
+  // 两只高耸的尖耳朵：恢复原来的形状与位置
   const EAR = ["#ff3b30", "#ff5247", "#ff8a7d", "#e8241f"];
-  [[458, 690, 448, 660, 474, 683], [486, 683, 503, 658, 498, 690]].forEach(tri => {
+  [[460, 690, 456, 664, 474, 684], [486, 684, 496, 662, 498, 690]].forEach(tri => {
     const edges = [[tri[0], tri[1], tri[2], tri[3]], [tri[2], tri[3], tri[4], tri[5]], [tri[4], tri[5], tri[0], tri[1]]];
     for (let i = 0; i < N(170); i++) {
       const e = edges[i % 3], t = Math.random();
