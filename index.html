@@ -122,7 +122,7 @@
   let animStart = performance.now() / 1000;
   let replaying = false;
   // 绕竖轴刚体旋转：默认匀速自转，手动滑动只改角速度，松手立即恢复，无惯性
-  const AUTO_SPIN = 0.09; // 基础自转：约 70 秒一圈
+  const AUTO_SPIN = 0.115; // 基础自转：约 55 秒一圈（比原来略快）
   const DRAG_K = 0.008;   // 滑动像素 -> 角度(rad)
   let rotY = 0, spinVel = AUTO_SPIN, dragging = false, rotating = false, dragX = 0, dragDist = 0, lastMoveT = 0;
 
